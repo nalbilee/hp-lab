@@ -1,0 +1,7 @@
+[Unit]
+Description=HP-LAB System Report
+
+[Service]
+Type=oneshot
+User=sysadmin
+ExecStart=/home/sysadmin/projects/hp-lab/scripts/system-report.sh

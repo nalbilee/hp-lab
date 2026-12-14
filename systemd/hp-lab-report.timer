@@ -1,0 +1,10 @@
+[Unit]
+Description=Run HP-LAB System Report Daily
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+Unit=hp-lab-report.service
+
+[Install]
+WantedBy=timers.target
