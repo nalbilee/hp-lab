@@ -1,0 +1,35 @@
+---
+- name: HP-LAB Web Servers Audit
+  hosts: web
+  gather_facts: true
+
+  tasks:
+    - name: Show server configuration
+      ansible.builtin.debug:
+        msg:
+          - "Role: {{ server_role }}"
+          - "Environment: {{ server_environment }}"
+          - "Location: {{ server_location }}"
+
+    - name: Show server hostname
+      ansible.builtin.debug:
+        var: ansible_facts["hostname"]
+
+    - name: Show operating system
+      ansible.builtin.debug:
+        var: ansible_facts["distribution"]
+
+    - name: Check Nginx container
+      ansible.builtin.command:
+        argv:
+          - docker
+          - inspect
+          - --format
+          - '{% raw %}{{.State.Status}}{% endraw %}'
+          - "{{ web_container_name }}"
+      register: nginx_status
+      changed_when: false
+
+    - name: Display Nginx status
+      ansible.builtin.debug:
+        msg: "Container {{ web_container_name }} status: {{ nginx_status.stdout }}"

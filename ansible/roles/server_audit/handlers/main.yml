@@ -1,0 +1,4 @@
+---
+- name: Report configuration updated
+  ansible.builtin.debug:
+    msg: "Server report template changed; handler executed."

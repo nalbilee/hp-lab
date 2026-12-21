@@ -1,0 +1,7 @@
+---
+- name: HP-LAB server audit using Ansible Role
+  hosts: local
+  gather_facts: true
+
+  roles:
+    - server_audit

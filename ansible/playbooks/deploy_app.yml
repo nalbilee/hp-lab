@@ -1,0 +1,60 @@
+---
+- name: HP-LAB Application Deployment
+  hosts: local
+  gather_facts: true
+
+  vars:
+    app_dir: "{{ playbook_dir }}/../../docker/app"
+    app_container: hp-lab-app
+
+  tasks:
+    - name: Validate Docker Compose configuration
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - config
+        chdir: "{{ app_dir }}"
+      changed_when: false
+
+    - name: Build and deploy application
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - up
+          - -d
+          - --build
+        chdir: "{{ app_dir }}"
+      register: deploy_result
+      changed_when: "'Started' in deploy_result.stdout or 'Built' in deploy_result.stdout or 'Created' in deploy_result.stdout"
+
+    - name: Check application HTTP response inside container
+      ansible.builtin.command:
+        argv:
+          - docker
+          - exec
+          - "{{ app_container }}"
+          - wget
+          - -q
+          - --spider
+          - http://127.0.0.1/
+      changed_when: false
+
+    - name: Check container health
+      ansible.builtin.command:
+        argv:
+          - docker
+          - inspect
+          - --format
+          - '{% raw %}{{.State.Health.Status}}{% endraw %}'
+          - "{{ app_container }}"
+      register: app_health
+      changed_when: false
+
+    - name: Display deployment result
+      ansible.builtin.debug:
+        msg:
+          - "Container: {{ app_container }}"
+          - "Health: {{ app_health.stdout }}"
+          - "Deployment completed successfully"

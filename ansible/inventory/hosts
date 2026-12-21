@@ -1,2 +1,13 @@
 [local]
 hp-lab ansible_connection=local
+
+[web]
+hp-lab
+
+[monitoring]
+hp-lab
+
+[all_servers:children]
+local
+web
+monitoring

@@ -1,0 +1,4 @@
+---
+server_role: web
+server_environment: lab
+server_location: local

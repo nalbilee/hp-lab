@@ -1,0 +1,38 @@
+---
+- name: Show hostname
+  ansible.builtin.debug:
+    var: ansible_facts["hostname"]
+
+- name: Show operating system
+  ansible.builtin.debug:
+    var: ansible_facts["distribution"]
+
+- name: Show memory
+  ansible.builtin.debug:
+    msg: "{{ ansible_facts['memtotal_mb'] }} MB RAM"
+
+- name: Check disk space
+  ansible.builtin.command: df -h /
+  register: disk_info
+  changed_when: false
+
+- name: Display disk information
+  ansible.builtin.debug:
+    var: disk_info.stdout_lines
+
+- name: Check Docker containers
+  ansible.builtin.command: docker ps
+  register: docker_info
+  changed_when: false
+
+- name: Display Docker containers
+  ansible.builtin.debug:
+    var: docker_info.stdout_lines
+- name: Generate server report
+  ansible.builtin.template:
+    src: server_report.j2
+    dest: "{{ report_path }}"
+    owner: "{{ report_owner }}"
+    group: "{{ report_group }}"
+    mode: "{{ report_mode }}"
+  notify: Report configuration updated

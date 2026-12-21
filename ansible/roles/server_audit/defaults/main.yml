@@ -1,0 +1,5 @@
+---
+report_path: /tmp/hp-lab-server-report.txt
+report_owner: sysadmin
+report_group: sysadmin
+report_mode: '0644'
