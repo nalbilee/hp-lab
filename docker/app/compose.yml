@@ -1,9 +1,6 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: hp-lab-app:1.0
+    image: nalbimatsov/hp-lab-app:latest
     container_name: hp-lab-app
     restart: unless-stopped
     mem_limit: 128m
